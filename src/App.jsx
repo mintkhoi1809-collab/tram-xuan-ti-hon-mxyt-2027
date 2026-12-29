@@ -34,6 +34,7 @@ import { tetAudio } from './utils/tetAudio';
 import FireworksCanvas, { launchFireworks } from './components/tet/FireworksCanvas';
 import FallingPetals from './components/tet/FallingPetals';
 import WelcomeModal from './components/tet/WelcomeModal';
+import TetYouTubePlayer from './components/tet/TetYouTubePlayer';
 import OverviewPage from './components/pages/OverviewPage';
 import GamesPage from './components/pages/GamesPage';
 import PlanPage from './components/pages/PlanPage';
@@ -122,14 +123,16 @@ export default function App() {
   };
 
   const handleToggleMusic = () => {
-    const playing = tetAudio.toggleMusic();
-    setMusicOn(playing);
-    showToast(playing ? '🎵 Đã bật giai điệu Xuân ngũ cung Việt Nam!' : '🔇 Đã tắt nhạc nền Tết');
+    setMusicOn((prev) => {
+      const next = !prev;
+      showToast(next ? '🎵 Đang phát Nhạc Tết Remix 2027 (YouTube)!' : '🔇 Đã tạm dừng nhạc nền Tết');
+      return next;
+    });
   };
 
   const handleEnableMusic = () => {
-    tetAudio.startMusic();
     setMusicOn(true);
+    showToast('🎵 Đang phát Nhạc Tết Remix 2027 — H2O Remix!');
   };
 
   // State updaters
@@ -325,6 +328,7 @@ export default function App() {
         <FallingPetals enabled={petalsOn} reducedMotion={reducedMotion} />
         <FireworksCanvas reducedMotion={reducedMotion} />
         <WelcomeModal open={welcomeOpen} onClose={handleCloseWelcome} onEnableMusic={handleEnableMusic} />
+        <TetYouTubePlayer isPlaying={musicOn} onPlayStateChange={setMusicOn} onShowToast={showToast} />
 
         {/* Print Header */}
         <div className="print-only p-4 border-b-2 border-[#D72638] mb-4">
@@ -550,7 +554,7 @@ export default function App() {
         </main>
 
         {/* Festive Footer */}
-        <footer className="no-print border-t border-[#F2DFC4] bg-[#FFF8EB] py-4 px-4 text-center text-xs text-[#7C2D12] mt-8">
+        <footer className="no-print border-t border-[#F2DFC4] bg-[#FFF8EB] pt-4 pb-20 sm:pb-16 px-4 text-center text-xs text-[#7C2D12] mt-8">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
             <div>
               🏮 <strong>Trạm Xuân Tí Hon — Xuân Sum Vầy 2027</strong> • Ban Hội chợ Mùa Xuân Yêu Thương 2027
@@ -644,7 +648,7 @@ export default function App() {
               </div>
               <ul className="space-y-2 text-[#5C4B45]">
                 <li>🌸 <strong>Tương tác Tết:</strong> Chạm vào từng bông hoa trên <em>Cây Mai Vàng</em>, mở <em>4 Bao Lì Xì</em>, bấm <em>Chúc Tết Ông Bà</em>, mở <em>Bánh Chưng</em>, bổ đôi <em>Dưa Hấu khắc chữ Phúc</em> và khám phá 5 biểu tượng Tết.</li>
-                <li>🎵 <strong>Âm thanh &amp; Hiệu ứng:</strong> Bật/tắt giai điệu ngũ cung mùa xuân tự tạo, tắt/bật hoa mai rơi hoặc bật chế độ <em>Giảm chuyển động</em> bất cứ lúc nào.</li>
+                <li>🎵 <strong>Nhạc nền Tết (YouTube):</strong> Phát liên khúc <em>Nhạc Tết Remix 2027 – H2O Remix</em> qua trình phát góc dưới bên trái (hỗ trợ phát/tạm dừng, tua chuyển bài, chỉnh âm lượng).</li>
                 <li>📊 <strong>Quản lý dự án 8 trang:</strong> Mọi chỉnh sửa (tên chiến sĩ, checkbox tiến độ, số lượng &amp; đơn giá) tự lưu cục bộ và tự động cập nhật biểu đồ.</li>
                 <li>🚀 <strong>Chia sẻ &amp; Xuất báo cáo:</strong> Xuất Excel chuẩn tiếng Việt, In/PDF, hoặc bấm <strong>Chia sẻ</strong> để tạo link mang theo dữ liệu cho Ban Tổ Chức.</li>
               </ul>
