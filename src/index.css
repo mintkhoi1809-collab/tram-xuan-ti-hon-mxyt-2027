@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --tet-bg: #FFFDF7;
+    --tet-cream: #FFF7E6;
+    --tet-card: #FFFFFF;
+    --tet-border: #F2DFC4;
+    --tet-red: #D72638;
+    --tet-red-deep: #B91C1C;
+    --tet-gold: #F59E0B;
+    --tet-gold-light: #FEF3C7;
+    --tet-green: #15803D;
+    --tet-orange: #FB923C;
+    --tet-ink: #231917;
+    --tet-muted: #64534D;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--tet-bg);
+    background-image:
+      radial-gradient(circle at 8% 4%, rgba(251, 191, 36, 0.14) 0%, transparent 32%),
+      radial-gradient(circle at 92% 8%, rgba(215, 38, 56, 0.08) 0%, transparent 28%),
+      radial-gradient(circle at 50% 96%, rgba(22, 163, 74, 0.06) 0%, transparent 36%);
+    color: var(--tet-ink);
+    font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+/* Soft Vietnamese Tết Decorative Patterns & Components */
+.tet-card {
+  background-color: var(--tet-card);
+  border: 1px solid var(--tet-border);
+  border-radius: 18px;
+  box-shadow: 0 4px 20px -4px rgba(180, 83, 9, 0.08), 0 1px 3px rgba(185, 28, 28, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tet-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(215, 38, 56, 0.12), 0 4px 10px -2px rgba(245, 158, 11, 0.14);
+  border-color: #F3C68F;
+}
+
+.tet-subtle {
+  background: var(--tet-cream);
+  border: 1px solid #F5E6CD;
+  border-radius: 12px;
+}
+
+.tet-awning {
+  background: repeating-linear-gradient(
+    90deg,
+    #D72638 0px,
+    #D72638 22px,
+    #FFF8EB 22px,
+    #FFF8EB 44px
+  );
+  height: 10px;
+  border-top-left-radius: 17px;
+  border-top-right-radius: 17px;
+}
+
+.tet-scroll-pattern {
+  background-image: linear-gradient(135deg, #D72638 0%, #B91C1C 100%);
+  border: 2px solid #FBBF24;
+  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.22);
+}
+
+.tet-calligraphy {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.02em;
+}
+
+/* Custom Inputs */
+.tet-input {
+  background-color: #FFFFFF;
+  color: #231917;
+  border: 1px solid #E8D5BA;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 13px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.tet-input:focus {
+  outline: none;
+  border-color: #D72638;
+  box-shadow: 0 0 0 3px rgba(215, 38, 56, 0.12);
+}
+}
+
+/* Gentle CSS Keyframes for Ambient Tết Motion */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(var(--sway-x, 38px), 48vh, 0) rotate(180deg);
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(calc(var(--sway-x, 38px) * -0.5), 105vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes lanternSwing {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes cloudDrift {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(12px); }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-petal {
+  animation: petalFall var(--dur, 11s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-lantern {
+  transform-origin: top center;
+  animation: lanternSwing 3.8s ease-in-out infinite;
+}
+
+.animate-cloud {
+  animation: cloudDrift 7s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: gentleFloat 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal,
+  .animate-lantern,
+  .animate-cloud,
+  .animate-float {
+    animation: none !important;
+  }
+}
+
+.reduced-motion .animate-petal,
+.reduced-motion .animate-lantern,
+.reduced-motion .animate-cloud,
+.reduced-motion .animate-float {
+  animation: none !important;
+}
+
+/* Table Responsive Scroll */
+.tet-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.tet-table th {
+  text-align: left;
+  padding: 10px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #7C2D12;
+  background-color: #FFF5E4;
+  border-bottom: 1px solid #F2DFC4;
+  white-space: nowrap;
+}
+.tet-table td {
+  padding: 9px 11px;
+  border-bottom: 1px solid #F8ECDA;
+  vertical-align: middle;
+}
+.tet-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Print / PDF Clean Output */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #0F172A !important;
+    font-size: 11px !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .tet-card {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    break-inside: avoid;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+.print-only {
+  display: none;
+}
